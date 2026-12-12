@@ -1,0 +1,46 @@
+{
+  "name": "Arena 100",
+  "manufacturer": "Homebrew",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "HlEi",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Arena 100",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "Mode"
+    },
+    {
+      "parameter": 2,
+      "label": "Input"
+    },
+    {
+      "parameter": 3,
+      "label": "Chorus"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 4,
+      "label": "Echo"
+    },
+    {
+      "parameter": 5,
+      "label": "Time"
+    },
+    {
+      "parameter": 0,
+      "label": "Volume"
+    }
+  ],
+  "file32": "VST/arena-100-arm32.so",
+  "file64": "VST/arena-100-arm64.so",
+  "description": "Arena 100: early-80s headphone-amp style compressor, clean/dirty voicings, chorus and echo.",
+  "author": "Homebrew",
+  "url": "",
+  "license": "MIT"
+}

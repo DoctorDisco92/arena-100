@@ -1,0 +1,27 @@
+name: Build release
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the MPC SDK
+        run: |
+          git clone https://github.com/inmusic-software/mpc-plugin-builder-sdk "$RUNNER_TEMP/sdk"
+          git -C "$RUNNER_TEMP/sdk" checkout c2a720c87dd68cec2d95fe0382099f9b279c3707
+      - name: Build for MPC
+        run: |
+          python3 -m pip install ziglang
+          P="$RUNNER_TEMP/sdk/plugins/Arena 100"
+          mkdir -p "$P"
+          cp -r plugin.json ui.json README.md src "$P/"
+          python3 "$RUNNER_TEMP/sdk/tools/build.py" "$P"
+          cp LICENSE "$P/build/Homebrew - VST - Arena 100/"
+          cd "$P/build"
+          zip -r "$GITHUB_WORKSPACE/Arena100-1.0.0-mpc-sdk.zip" "Homebrew - VST - Arena 100"
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.0.0 Arena100-1.0.0-mpc-sdk.zip --draft --title "Arena 100 1.0.0" --notes "First release. MPC OS 3.10.1 or later."
